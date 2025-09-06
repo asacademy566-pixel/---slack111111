@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>تقييم تدريب Slack</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form class="SLACK" action="https://script.google.com/macros/s/AKfycbzXqPY-m3AakE88JoqUlRfG_uCEA_nB1ExafTcqhE7Xv85PlafTc2Y4pjeKRaCHBZrAQw/exec" method="post">
+
+<!-- الفورم الرئيسي -->
+<form id="slackForm">
+  <!-- جدول الرأس -->
+  <header class="page-header">
+    <div class="header-container">
+      <table class="academy-header">
+        <tr>
+          <td class="logo"><img src="unnamed.jpg" alt="شعار الأكاديمية" width="60"></td>
+          <td class="academy-name">Administrative Services</td>
+        </tr>
+      </table>
+    </div>
+  </header>
+
+  <!-- جسم الاستبيان -->
+  <main class="container">
+    <section class="card">
+      <header class="card-header">
+        <h1>الأكاديمية التدريبية للخدمات الإدارية</h1>
+        <p>#ابدأ الآن.. مشاركتك في التقييم تصنع فرقًا ✨</p>
+        <p class="subtitle">✨ شاركنا رأيك بكل صراحة وراحة 💡</p>
+      </header>
+
+      <!-- أسئلة الراديو -->
+      <fieldset>
+        <p>ما مدى وضوح أهداف الجلسة التدريبية؟<span class="required">*</span></p>
+        <label><input type="radio" name="skills" value="واضحة جدًا" required> واضحة جدًا</label>
+        <label><input type="radio" name="skills" value="واضحة"> واضحة</label>
+        <label><input type="radio" name="skills" value="متوسطة"> متوسطة</label>
+        <label><input type="radio" name="skills" value="غير واضحة"> غير واضحة</label>
+      </fieldset>
+
+      <fieldset>
+        <p>إلى أي درجة ساعدك التدريب على فهم أساسيات Slack؟<span class="required">*</span></p>
+        <label><input type="radio" name="skill" value="بدرجة كبيرة" required> بدرجة كبيرة</label>
+        <label><input type="radio" name="skill" value="بدرجة متوسطة"> بدرجة متوسطة</label>
+        <label><input type="radio" name="skill" value="بدرجة قليلة"> بدرجة قليلة</label>
+        <label><input type="radio" name="skill" value="لم يساعد"> لم يساعد</label>
+      </fieldset>
+
+      <!-- باقي الحقول الراديو مشابهة: ski, sk, channel, messages, files, organization, instructor_style, session_time, sy -->
+
+      <!-- أسئلة نصية -->
+      <fieldset>
+        <label for="tools1">ما أكثر ما أعجبك في جلسة Slack؟<span class="required">*</span></label>
+        <textarea id="tools1" name="tools1" rows="4" required></textarea>
+      </fieldset>
+
+      <fieldset>
+        <label for="tools2">ما هي الأمور التي تقترح تحسينها في الجلسات القادمة؟<span class="required">*</span></label>
+        <textarea id="tools2" name="tools2" rows="4" required></textarea>
+      </fieldset>
+
+      <fieldset>
+        <label for="tools3">هل لديك اقتراحات لمواضيع تدريبية أخرى ترغب في تعلمها بعد Slack؟<span class="required">*</span></label>
+        <textarea id="tools3" name="tools3" rows="4" required></textarea>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="submit">إرسال الإجابات</button>
+        <button type="reset">إعادة تعيين</button>
+      </div>
+
+    </section>
+  </main>
+</form>
+
+<script>
+const form = document.getElementById("slackForm");
+const SCRIPT_URL = "رابط الـ Apps Script هنا"; // ضع رابط Web App الخاص بك
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const formData = new FormData(form);
+
+  fetch(SCRIPT_URL, {
+    method: "POST",
+    body: new URLSearchParams(formData)
+  })
+  .then(response => response.text())
+  .then(text => {
+    alert(text);
+    form.reset(); // إعادة تعيين الفورم بعد الإرسال
+  })
+  .catch(err => alert("حدث خطأ: " + err));
+});
+</script>
+
+</body>
+</html>
